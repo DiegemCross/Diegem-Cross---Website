@@ -14,6 +14,7 @@
       { label: 'Inschrijvingen', href: BASE + '/inschrijvingen.html' },
       { label: 'Parcours', href: BASE + '/parcours.html' },
       { label: 'Pers', href: BASE + '/pers.html' },
+      { label: 'Technische gids', href: BASE + '/technische-gids.html' },
       { label: 'Reglement', href: BASE + '/reglement.html' },
       { label: 'Erelijst', href: BASE + '/erelijst.html' },
     ]},
