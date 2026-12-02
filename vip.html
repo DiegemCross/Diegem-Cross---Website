@@ -366,65 +366,12 @@ img{max-width:100%;height:auto}
       </div>
     </div>
 
-    <!-- BEDANKT -->
-    <div id="vipDank" style="display:none;max-width:760px;margin:0 auto;background:rgba(0,170,19,0.08);border:1px solid var(--groen-rand);border-top:3px solid #00aa13;padding:40px 32px;text-align:center;">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:#00aa13;letter-spacing:0.03em;margin-bottom:10px;">Bedankt voor je bestelling!</div>
-      <p style="font-size:15px;color:var(--grijs);line-height:1.7;max-width:520px;margin:0 auto;">We hebben je aanvraag goed ontvangen en nemen zo snel mogelijk contact met je op om je VIP-Gold reservatie te bevestigen. Je ontvangt ook een bevestigingsmail.</p>
+    <!-- CTA TICKETSHOP (bestelformulier verwijderd 2026-12-02; komt terug op racedag voor boekingen volgend jaar) -->
+    <div style="text-align:center;max-width:640px;margin:0 auto;background:rgba(0,170,19,0.06);border:1px solid var(--groen-rand);border-top:3px solid #00aa13;padding:clamp(32px,4.5vw,48px) clamp(20px,4vw,40px);">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.8vw,40px);color:#fff;letter-spacing:0.02em;line-height:1.05;margin-bottom:12px;">Klaar om erbij te zijn?</div>
+      <p style="font-size:16px;color:var(--grijs);line-height:1.7;max-width:460px;margin:0 auto 26px;">Bestel je VIP-Gold tickets snel en veilig via onze offici&euml;le ticketshop.</p>
+      <a class="btn btn-groen btn-lg" href="https://diegem.tickets.superprestigecyclocross.be/selection" target="_blank" rel="noopener" style="font-size:18px;padding:18px 48px;letter-spacing:0.12em;">Bestel je VIP-tickets &rarr;</a>
     </div>
-
-    <!-- FORMULIER -->
-    <form class="vipform" name="vip-bestelling" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/">
-      <input type="hidden" name="form-name" value="vip-bestelling">
-      <input type="hidden" name="subject" value="Bestelling VIP-tickets">
-      <p hidden><label>Niet invullen: <input name="bot-field"></label></p>
-      <div class="vipform-grid">
-        <div><label for="vf-bedrijf">Bedrijf / organisatie</label><input id="vf-bedrijf" type="text" name="bedrijf"></div>
-        <div><label for="vf-naam">Contactpersoon *</label><input id="vf-naam" type="text" name="naam" required></div>
-        <div><label for="vf-email">E-mailadres *</label><input id="vf-email" type="email" name="email" required></div>
-        <div><label for="vf-tel">Telefoon</label><input id="vf-tel" type="tel" name="telefoon"></div>
-        <div><label for="vf-aantal">Aantal VIP-tickets *</label><input id="vf-aantal" type="number" name="aantal_tickets" min="1" required placeholder="bv. 4"></div>
-        <div><label for="vf-btw">Btw-nummer <span style="text-transform:none;letter-spacing:0;font-weight:400;color:rgba(255,255,255,0.4);">(optioneel, voor bedrijven)</span></label><input id="vf-btw" type="text" name="btw" placeholder="BE 0123.456.789"></div>
-      </div>
-
-      <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#00aa13;margin:6px 0 14px;">Facturatieadres</div>
-      <div class="vipform-grid">
-        <div style="grid-column:1 / -1;"><label for="vf-straat">Straat + nr *</label><input id="vf-straat" type="text" name="straat_nr" required placeholder="bv. Dorpsstraat 12"></div>
-        <div><label for="vf-postcode">Postcode *</label><input id="vf-postcode" type="text" name="postcode" required placeholder="bv. 1831"></div>
-        <div><label for="vf-gemeente">Gemeente *</label><input id="vf-gemeente" type="text" name="gemeente" required placeholder="bv. Diegem"></div>
-      </div>
-
-      <div class="vipform-check">
-        <input id="vf-hotel" type="checkbox" name="overnachting" value="Ja, interesse in overnachting Van der Valk">
-        <label for="vf-hotel">Ik heb interesse in een overnachting aan voordeeltarief (Van der Valk Hotel Brussels Airport).</label>
-      </div>
-      <div style="margin-bottom:20px;"><label for="vf-opm">Extra opmerkingen <span style="text-transform:none;letter-spacing:0;font-weight:400;color:rgba(255,255,255,0.4);">(optioneel)</span></label><textarea id="vf-opm" name="opmerkingen" rows="3"></textarea></div>
-      <div style="text-align:center;">
-        <button type="submit" class="btn btn-groen btn-lg">Verstuur bestelling</button>
-        <p style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:14px;">Dit is een reservatieaanvraag &mdash; geen online betaling. Je ontvangt een bevestigingsmail.</p>
-      </div>
-    </form>
-    <script>
-    (function(){
-      var form=document.querySelector('form[name="vip-bestelling"]');
-      if(!form) return;
-      form.addEventListener('submit',function(e){
-        e.preventDefault();
-        var btn=form.querySelector('button[type="submit"]');
-        if(btn){btn.disabled=true;btn.textContent='Versturen...';}
-        var body=new URLSearchParams(new FormData(form)).toString();
-        fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
-          .then(function(r){if(!r.ok)throw new Error(r.status);
-            var d=document.getElementById('vipDank');
-            form.style.display='none';
-            if(d){d.style.display='block';window.scrollTo({top:d.getBoundingClientRect().top+window.scrollY-120});}
-          })
-          .catch(function(){
-            if(btn){btn.disabled=false;btn.textContent='Verstuur bestelling';}
-            alert('Er ging iets mis bij het versturen. Probeer opnieuw of mail ons via info@diegemcross.be.');
-          });
-      });
-    })();
-    </script>
   </div>
 </section>
 
